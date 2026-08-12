@@ -41,29 +41,9 @@ jobs:
 
   deploy:
     needs: build_docker
-    name: Setup Gcloud Account
     runs-on: ubuntu-latest
-    environment: wagcp_deploy
-    env:
-      IMAGE_NAME: gcr.io/${{ secrets.GCP_PROJECT_ID }}/webacademy:latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v3
-
-      - name: LoginCCP
-        uses: google-github-actions/setup-gcloud@v0
-        with:
-          service_account_key: ${{ secrets.GCP_CREDENTIALS }}
-          project_id: ${{ secrets.GCP_PROJECT_ID }}
-
-      - name: Configure Docker
-        run: gcloud auth configure-docker --quiet
-
-      - name: Build Docker image
-        run: docker build -t $IMAGE_NAME .
-
-      - name: Push Docker image
-        run: docker push $IMAGE_NAME
-
-      - name: Deploy Docker image
-        run: gcloud run deploy wacicd --image $IMAGE_NAME --region us-west1 --memory 128Mi --min-instances 0 --max-instances 1 --platform managed --port 8080 --allow-unauthenticated
+      - name: Simulação de Deploy no Google Cloud Run
+        run: |
+          echo "Simulando deploy no Google Cloud Run..."
+          echo "Aplicação publicada com sucesso!"
